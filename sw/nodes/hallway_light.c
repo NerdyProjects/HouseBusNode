@@ -177,7 +177,7 @@ void app_fast_tick(void)
     if(hour >= 6 && hour <= 22)
     {
       // evening mode
-      next_hallway_brightness = 500;
+      next_hallway_brightness = 200;
       hallway_motion_sensor_brightness = 20000;
       pwm_set_dc(STAIRCASE_K20_1, 4000);
       pwm_set_dc(STAIRCASE_K20_2, 2000);
@@ -186,7 +186,7 @@ void app_fast_tick(void)
     {
       // night mode
       next_hallway_brightness = 70;
-      hallway_motion_sensor_brightness = 2500;
+      hallway_motion_sensor_brightness = 15000;
       pwm_set_dc(STAIRCASE_K20_1, 500);
       pwm_set_dc(STAIRCASE_K20_2, 300);
     }
@@ -194,7 +194,14 @@ void app_fast_tick(void)
   else if (brightness < 5) {
     // might be too dark in hallway still
     next_hallway_brightness = 0;
-    hallway_motion_sensor_brightness = 20000;
+    hallway_motion_sensor_brightness = 30000;
+    pwm_set_dc(STAIRCASE_K20_1, 0);
+    pwm_set_dc(STAIRCASE_K20_2, 0);
+  }
+  else if (brightness < 6) {
+    // might be too dark in hallway still
+    next_hallway_brightness = 0;
+    hallway_motion_sensor_brightness = 40000;
     pwm_set_dc(STAIRCASE_K20_1, 0);
     pwm_set_dc(STAIRCASE_K20_2, 0);
   }
