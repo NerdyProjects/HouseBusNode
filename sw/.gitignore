@@ -3,3 +3,4 @@ build
 debug
 bootloader/.dep-bl
 bootloader/build-bl
+.venv/

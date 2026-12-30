@@ -32,7 +32,7 @@ sudo ip link set dev can0 up
 
 Connect your the node that you want to upload to.
 
-Then use `uavcan_gui_tool` or `upload.py` to upload the software:
+Then use `dronecan_gui_tool` or `upload.py` to upload the software:
 
 ```
 python upload.py --bus can0 --node-id 14 build/default/default.bin

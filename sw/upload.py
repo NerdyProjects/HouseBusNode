@@ -1,4 +1,4 @@
-import uavcan
+import dronecan
 import argparse
 
 
@@ -37,7 +37,7 @@ def monitor_update_handler(e):
                     update_complete = True
                     return
                 print('starting software update...')
-                req_msg = uavcan.protocol.file.BeginFirmwareUpdate.Request(source_node_id=node.node_id, image_file_remote_path=uavcan.protocol.file.Path(path=args.firmware_file))
+                req_msg = dronecan.protocol.file.BeginFirmwareUpdate.Request(source_node_id=node.node_id, image_file_remote_path=dronecan.protocol.file.Path(path=args.firmware_file))
                 node.request(req_msg, e.entry.node_id, update_response_handler)
                 update_started = True
 
@@ -46,15 +46,15 @@ def monitor_update_handler(e):
 def update_response_handler(e):
     assert e.response.error == e.response.ERROR_OK
 
-node = uavcan.make_node(args.bus)
+node = dronecan.make_node(args.bus)
 node.node_id = args.host_node_id
 
 print("firmware: %s" % args.firmware_file)
 print("target node: %s" % args.node_id)
 
-file_server = uavcan.app.file_server.FileServer(node, [args.firmware_file])
-node_monitor = uavcan.app.node_monitor.NodeMonitor(node)
-allocator = uavcan.app.dynamic_node_id.CentralizedServer(node, node_monitor)
+file_server = dronecan.app.file_server.FileServer(node, [args.firmware_file])
+node_monitor = dronecan.app.node_monitor.NodeMonitor(node)
+allocator = dronecan.app.dynamic_node_id.CentralizedServer(node, node_monitor)
 node_monitor.add_update_handler(monitor_update_handler)
 
 # discover nodes
